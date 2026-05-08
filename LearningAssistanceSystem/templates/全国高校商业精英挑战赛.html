@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025全国高校商业精英挑战赛</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #3498db;  /* 更柔和的蓝色 */
+            --secondary: #2ecc71; /* 更柔和的绿色 */
+            --accent: #9b59b6;   /* 紫色作为点缀色 */
+            --dark-blue: #0a192f;
+            --mid-blue: #162b4d;
+            --light-blue: rgba(52, 152, 219, 0.1);
+            --text-light: #ffffff;
+            --text-gray: #cbd5e1;
+            --card-bg: rgba(30, 45, 76, 0.6);
+        }
+        
+        body {
+            font-family: 'Exo', sans-serif;
+            background: linear-gradient(135deg, var(--dark-blue), var(--mid-blue));
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+        
+        /* 粒子背景效果 */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        /* 网格覆盖层 */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(52, 152, 219, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(52, 152, 219, 0.08) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* 头部样式 */
+        header {
+            text-align: center;
+            padding: 60px 0 40px;
+            position: relative;
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.3);
+        }
+        
+        .logo i {
+            font-size: 50px;
+            color: var(--secondary);
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(52, 152, 219, 0.2);
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+            box-shadow: 0 0 15px var(--primary);
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* 卡片样式 */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(52, 152, 219, 0.3);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--primary));
+            z-index: -1;
+            border-radius: 17px;
+            animation: borderAnimation 3s linear infinite;
+            background-size: 400%;
+            opacity: 0.7;
+        }
+        
+        @keyframes borderAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        h2 span {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-left: 15px;
+            font-weight: 400;
+        }
+        
+        /* 内容样式 */
+        .content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .content p {
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+        
+        .highlight {
+            color: var(--secondary);
+            font-weight: 500;
+            background: rgba(46, 204, 113, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        /* 详情列表 */
+        .details-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .details-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+        }
+        
+        .details-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .details-list li i {
+            color: var(--primary);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            min-width: 25px;
+        }
+        
+        /* 按钮样式 */
+        .btn-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.4);
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.5);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        /* 统计信息 */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 25px;
+            background: rgba(16, 42, 88, 0.5);
+            border-radius: 15px;
+            min-width: 220px;
+            margin: 10px;
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            background: rgba(16, 42, 88, 0.6);
+        }
+        
+        .stat-value {
+            font-size: 3.5rem;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(46, 204, 113, 0.3);
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+        }
+        
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        
+        footer p {
+            margin: 5px 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat-box {
+                width: 80%;
+            }
+            
+            .btn {
+                padding: 15px 40px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <div id="particles-js"></div>
+    <div class="grid-overlay"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+            </div>
+            <h1>全国高校商业精英挑战赛</h1>
+            <div class="subtitle">2025年度 · 培养未来商业领袖的摇篮</div>
+        </header>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value">12届</div>
+                <div class="stat-label">成功举办</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">500+</div>
+                <div class="stat-label">高校参与</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="participants-value">50,000+</div>
+                <div class="stat-label">参赛学生</div>
+            </div>
+        </div>
+        
+        <section class="card">
+            <h2>竞赛简介 <span>Competition Introduction</span></h2>
+            <div class="content">
+                <p>全国高校商业精英挑战赛是由<span class="highlight">中国国际贸易促进委员会商业行业委员会</span>主办的全国性重要赛事，旨在培养具有创新思维和创业潜力的优秀人才。</p>
+                <p>本赛事自创办以来，已成功举办多届，每年吸引数万名大学生参与，覆盖全国500余所高等院校，成为国内规模最大、影响力最广的商科类专业竞赛。</p>
+                <p>2025年度赛事以<span class="highlight">"创新驱动未来，商业引领变革"</span>为主题，聚焦数字经济、绿色经济、创新创业等前沿领域，为大学生搭建展示才华的舞台。</p>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2>项目介绍 <span>Project Details</span></h2>
+            <ul class="details-list">
+                <li>
+                    <i class="fas fa-landmark"></i>
+                    <strong>主办单位：</strong>中国国际贸易促进委员会商业行业委员会
+                </li>
+                <li>
+                    <i class="fas fa-university"></i>
+                    <strong>承办单位：</strong>北京第二外国语学院
+                </li>
+                <li>
+                    <i class="fas fa-users"></i>
+                    <strong>总参与人次：</strong><span id="participants-count">50,000+</span>（实时更新）
+                </li>
+                <li>
+                    <i class="fas fa-clipboard-list"></i>
+                    <strong>总报名项目数量：</strong><span id="projects-count">3,500+</span>（实时更新）
+                </li>
+                <li>
+                    <i class="fas fa-info-circle"></i>
+                    <strong>项目详情：</strong><a href="#" style="color: var(--secondary);">点击查看</a>
+                </li>
+                <li>
+                    <i class="fas fa-calendar-alt"></i>
+                    <strong>报名起止日期：</strong>2025-09-01 00:00:00 至 2025-10-31 23:59:59
+                </li>
+                <li>
+                    <i class="fas fa-trophy"></i>
+                    <strong>赛事官网：</strong><a href="http://cubec.org.cn/" target="_blank" style="color: var(--secondary);">http://cubec.org.cn/</a>
+                </li>
+            </ul>
+        </section>
+        
+        <div class="btn-container">
+            <!-- 修改此处：将 target="_blank" 改为 target="_self" -->
+            <a href="http://cubec.org.cn/" target="_self" class="btn">了解详情</a>
+        </div>
+    </div>
+        
+    <!-- 粒子JS -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // 初始化粒子背景
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 70, density: { enable: true, value_area: 800 } },
+                color: { value: "#3498db" },
+                shape: { type: "circle" },
+                opacity: { value: 0.4, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#3498db",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 1.5,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                },
+                modes: {
+                    repulse: { distance: 100, duration: 0.4 },
+                    push: { particles_nb: 4 }
+                }
+            },
+            retina_detect: true
+        });
+        
+        // 动态更新统计数据
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = value.toLocaleString() + "+";
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // 模拟实时数据更新
+        function updateStats() {
+            // 随机增加一些数据（模拟实时更新）
+            const participants = Math.floor(50000 + Math.random() * 500);
+            const projects = Math.floor(3500 + Math.random() * 50);
+            
+            document.getElementById('participants-count').innerText = participants.toLocaleString() + "+";
+            document.getElementById('projects-count').innerText = projects.toLocaleString() + "+";
+        }
+        
+        // 页面加载后开始动画
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                animateValue("participants-value", 0, 50000, 2000);
+            }, 500);
+            
+            // 每10秒更新一次统计数据
+            setInterval(updateStats, 10000);
+        });
+    </script>
+</body>
+</html>

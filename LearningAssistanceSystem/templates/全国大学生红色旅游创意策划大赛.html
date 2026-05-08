@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全国大学生红色旅游创意策划大赛</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif; 
+        }
+        :root { 
+            --primary-blue: #0a1a35; 
+            --secondary-blue: #122c54; 
+            --accent-blue: #1e4a8d; 
+            --highlight-blue: #2a7de9; 
+            --light-blue: #4db0ff; 
+            --tech-glow: rgba(42, 125, 233, 0.3); 
+            --red-theme: #e63946; 
+            --text-light: #ffffff; 
+            --text-gray: #c0c0c0; 
+        }
+        body { 
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%); 
+            color: var(--text-light); 
+            overflow-x: hidden; 
+            position: relative; 
+            min-height: 100vh; 
+        }
+        /* 科技感背景元素 */
+        .tech-bg { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            z-index: -1; 
+            overflow: hidden; 
+        }
+        .grid-line { 
+            position: absolute; 
+            background: rgba(42, 125, 233, 0.05); 
+        }
+        .grid-horizontal { 
+            width: 100%; 
+            height: 1px; 
+        }
+        .grid-vertical { 
+            width: 1px; 
+            height: 100%; 
+        }
+        .floating-element { 
+            position: absolute; 
+            border-radius: 50%; 
+            background: radial-gradient(circle, var(--light-blue) 0%, transparent 70%); 
+            filter: blur(15px); 
+            opacity: 0.15; 
+        }
+        /* 头部导航 */
+        header { 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            padding: 20px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            z-index: 100; 
+            background: rgba(10, 26, 53, 0.8); 
+            backdrop-filter: blur(10px); 
+            border-bottom: 1px solid rgba(42, 125, 233, 0.3); 
+        }
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        }
+        .logo-icon { 
+            width: 50px; 
+            height: 50px; 
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--highlight-blue) 100%); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 24px; 
+            box-shadow: 0 0 20px var(--tech-glow); 
+        }
+        .logo-text { 
+            font-size: 24px; 
+            font-weight: 700; 
+            background: linear-gradient(to right, #fff 0%, var(--light-blue) 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .nav-links { 
+            display: flex; 
+            gap: 40px; 
+        }
+        .nav-links a { 
+            color: var(--text-gray); 
+            text-decoration: none; 
+            font-size: 18px; 
+            position: relative; 
+            transition: all 0.3s ease; 
+        }
+        .nav-links a:hover { 
+            color: var(--text-light); 
+        }
+        .nav-links a::after { 
+            content: ''; 
+            position: absolute; 
+            bottom: -5px; 
+            left: 0; 
+            width: 0; 
+            height: 2px; 
+            background: var(--highlight-blue); 
+            transition: width 0.3s ease; 
+        }
+        .nav-links a:hover::after { 
+            width: 100%; 
+        }
+        /* 主视觉区域 */
+        .hero { 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            padding: 0 10%; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .hero-content { 
+            max-width: 700px; 
+            z-index: 10; 
+        }
+        .hero h1 { 
+            font-size: 3.5rem; 
+            line-height: 1.2; 
+            margin-bottom: 20px; 
+            background: linear-gradient(to right, #fff 0%, var(--light-blue) 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .hero p { 
+            font-size: 1.2rem; 
+            line-height: 1.8; 
+            margin-bottom: 40px; 
+            color: var(--text-gray); 
+        }
+        .hero-image { 
+            position: absolute; 
+            right: 10%; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            width: 40%; 
+            max-width: 600px; 
+            height: 70%; 
+            background: rgba(30, 74, 141, 0.2); 
+            border-radius: 20px; 
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(77, 176, 255, 0.2); 
+            box-shadow: 0 0 50px rgba(42, 125, 233, 0.2); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            overflow: hidden; 
+        }
+        .hero-image::before { 
+            content: ''; 
+            position: absolute; 
+            width: 150%; 
+            height: 150%; 
+            background: conic-gradient( transparent, transparent, transparent, var(--light-blue) ); 
+            animation: rotate 6s linear infinite; 
+        }
+        .hero-image-inner { 
+            position: absolute; 
+            inset: 2px; 
+            background: var(--secondary-blue); 
+            border-radius: 18px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            flex-direction: column; 
+            padding: 20px; 
+        }
+        .hero-image-inner i { 
+            font-size: 5rem; 
+            margin-bottom: 20px; 
+            color: var(--light-blue); 
+        }
+        .hero-image-inner h3 { 
+            font-size: 1.8rem; 
+            text-align: center; 
+            color: var(--text-light); 
+        }
+        /* 大赛信息部分 */
+        .section-title { 
+            text-align: center; 
+            margin-bottom: 60px; 
+            position: relative; 
+        }
+        .section-title h2 { 
+            font-size: 2.5rem; 
+            display: inline-block; 
+            background: linear-gradient(to right, #fff 0%, var(--light-blue) 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            position: relative; 
+        }
+        .section-title h2::after { 
+            content: ''; 
+            position: absolute; 
+            bottom: -10px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 80px; 
+            height: 4px; 
+            background: var(--highlight-blue); 
+            border-radius: 2px; 
+        }
+        .info-section { 
+            padding: 100px 10%; 
+            background: rgba(18, 44, 84, 0.5); 
+        }
+        .features { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+            margin-top: 50px; 
+        }
+        .feature-card { 
+            background: rgba(30, 74, 141, 0.2); 
+            border-radius: 15px; 
+            padding: 30px; 
+            border: 1px solid rgba(77, 176, 255, 0.2); 
+            transition: all 0.3s ease; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .feature-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 10px 30px rgba(42, 125, 233, 0.3); 
+        }
+        .feature-card::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 5px; 
+            background: var(--highlight-blue); 
+        }
+        .feature-icon { 
+            width: 70px; 
+            height: 70px; 
+            background: rgba(77, 176, 255, 0.1); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin-bottom: 20px; 
+            font-size: 30px; 
+            color: var(--light-blue); 
+        }
+        .feature-card h3 { 
+            font-size: 1.5rem; 
+            margin-bottom: 15px; 
+            color: var(--text-light); 
+        }
+        .feature-card p { 
+            color: var(--text-gray); 
+            line-height: 1.7; 
+        }
+        /* 按钮样式 */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--highlight-blue) 0%, var(--accent-blue) 100%);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(42, 125, 233, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(42, 125, 233, 0.4);
+        }
+        /* 动画效果 */
+        @keyframes rotate { 
+            0% { transform: rotate(0deg); } 
+            100% { transform: rotate(360deg); } 
+        }
+        @keyframes float { 
+            0% { transform: translateY(0px); } 
+            50% { transform: translateY(-20px); } 
+            100% { transform: translateY(0px); } 
+        }
+        /* 响应式设计 */
+        @media (max-width: 1100px) { 
+            .hero h1 { font-size: 3rem; } 
+        }
+        @media (max-width: 900px) { 
+            .hero { 
+                flex-direction: column; 
+                justify-content: center; 
+                text-align: center; 
+            } 
+            .hero-content { 
+                max-width: 100%; 
+            } 
+            .hero-image { 
+                position: relative; 
+                right: auto; 
+                top: auto; 
+                transform: none; 
+                width: 100%; 
+                max-width: 100%; 
+                margin-top: 50px; 
+            } 
+            .nav-links { 
+                display: none; 
+            } 
+        }
+        @media (max-width: 600px) { 
+            .hero h1 { font-size: 2.2rem; } 
+            .section-title h2 { font-size: 2rem; } 
+        }
+    </style>
+</head>
+<body>
+    <div class="tech-bg" id="tech-bg"></div>
+    
+    <header>
+        <div class="logo">
+            <div class="logo-icon">红</div>
+            <div class="logo-text">红色旅游创意大赛</div>
+        </div>
+        <nav class="nav-links">
+            <a href="#about">大赛介绍</a>
+            <a href="#features">大赛特色</a>
+            <a href="http://honglvdasai.bisu.edu.cn/">访问官方网站</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>全国大学生红色旅游创意策划大赛</h1>
+            <p>传承红色基因，创新旅游发展，激发青年智慧，助力乡村振兴。全国大学生红色旅游创意策划大赛是由文化和旅游部资源开发司、北京第二外国语学院等单位联合主办的国家级赛事，旨在激发当代大学生的创新精神，挖掘红色旅游资源，传承红色基因。</p>
+            <a href="http://honglvdasai.bisu.edu.cn/" class="btn">访问官方网站</a>
+        </div>
+        <div class="hero-image">
+            <div class="hero-image-inner">
+                <i class="fas fa-flag"></i>
+                <h3>传承红色基因<br>创新旅游发展</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section" id="about">
+        <div class="section-title">
+            <h2>大赛简介</h2>
+        </div>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 50px; color: var(--text-gray); line-height: 1.8;">
+            全国大学生红色旅游创意策划大赛创办于2011年，是由文化和旅游部资源开发司、浙江省嘉兴市委市政府、北京第二外国语学院等单位共同主办的全国性赛事。大赛以"传承红色基因，创新旅游发展"为宗旨，面向全国高校学生征集红色旅游创意策划方案，已成功举办多届，成为高校旅游教育领域的重要赛事。
+        </p>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3>传承红色基因</h3>
+                <p>大赛鼓励参赛者深入挖掘红色文化资源，传承红色基因，弘扬革命精神，通过创新方式让红色文化焕发新的时代光彩。</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>激发创新思维</h3>
+                <p>为大学生提供展示才华的平台，激发创新思维，培养创新人才，推动红色旅游创新发展，助力乡村振兴战略。</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>促进产学融合</h3>
+                <p>搭建高校、政府和企业之间的合作桥梁，促进产学融合，推动红色旅游高质量发展，服务地方经济社会发展。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section" id="features" style="background: rgba(10, 26, 53, 0.5);">
+        <div class="section-title">
+            <h2>大赛使命</h2>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>传承红色精神</h3>
+                <p>弘扬革命传统，传承红色基因，让青年一代深刻理解红色文化内涵。</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>培育创新人才</h3>
+                <p>通过创意策划实践，培养具有创新精神和实践能力的复合型人才。</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-route"></i>
+                </div>
+                <h3>推动文旅融合</h3>
+                <p>促进红色文化与旅游产业深度融合，创新红色旅游发展模式。</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 创建科技感背景网格
+        function createTechBackground() {
+            const techBg = document.getElementById('tech-bg');
+            
+            // 创建网格线
+            for (let i = 0; i < 30; i++) {
+                const horizontalLine = document.createElement('div');
+                horizontalLine.classList.add('grid-line', 'grid-horizontal');
+                horizontalLine.style.top = `${(i * 10)}%`;
+                techBg.appendChild(horizontalLine);
+            }
+            
+            for (let i = 0; i < 30; i++) {
+                const verticalLine = document.createElement('div');
+                verticalLine.classList.add('grid-line', 'grid-vertical');
+                verticalLine.style.left = `${(i * 5)}%`;
+                techBg.appendChild(verticalLine);
+            }
+            
+            // 创建浮动元素
+            for (let i = 0; i < 15; i++) {
+                const floatingElement = document.createElement('div');
+                floatingElement.classList.add('floating-element');
+                const size = Math.random() * 150 + 50;
+                floatingElement.style.width = `${size}px`;
+                floatingElement.style.height = `${size}px`;
+                floatingElement.style.top = `${Math.random() * 100}%`;
+                floatingElement.style.left = `${Math.random() * 100}%`;
+                floatingElement.style.animation = `float ${Math.random() * 10 + 10}s ease-in-out infinite`;
+                floatingElement.style.animationDelay = `${Math.random() * 5}s`;
+                techBg.appendChild(floatingElement);
+            }
+        }
+        
+        // 平滑滚动 - 仅针对锚点链接
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 页面加载完成后执行
+        window.addEventListener('DOMContentLoaded', () => {
+            createTechBackground();
+        });
+    </script>
+</body>
+</html>

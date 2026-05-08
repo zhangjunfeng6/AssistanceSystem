@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国大学生计算机设计大赛</title>
+    <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #0a1a35;
+            --secondary-blue: #122c54;
+            --accent-blue: #1e4a8d;
+            --highlight-blue: #2a7de9;
+            --light-blue: #4db0ff;
+            --tech-glow: rgba(42, 125, 233, 0.3);
+            --neon-blue: #00f3ff;
+            --text-light: #ffffff;
+            --text-gray: #c0c0c0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* 科技感背景元素 */
+        .tech-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .grid-line {
+            position: absolute;
+            background: rgba(42, 125, 233, 0.05);
+        }
+        
+        .grid-horizontal {
+            width: 100%;
+            height: 1px;
+        }
+        
+        .grid-vertical {
+            width: 1px;
+            height: 100%;
+        }
+        
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--light-blue) 0%, transparent 70%);
+            filter: blur(15px);
+            opacity: 0.15;
+        }
+        
+        /* 头部导航 */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(10, 26, 53, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(42, 125, 233, 0.3);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--highlight-blue) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 20px var(--tech-glow);
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff 0%, var(--light-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 18px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text-light);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--highlight-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* 主视觉区域 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            z-index: 10;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff 0%, var(--light-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            color: var(--text-gray);
+        }
+        
+        .hero-image {
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40%;
+            max-width: 600px;
+            height: 70%;
+            background: rgba(30, 74, 141, 0.2);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(77, 176, 255, 0.2);
+            box-shadow: 0 0 50px rgba(42, 125, 233, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(
+                transparent, transparent, transparent, var(--light-blue)
+            );
+            animation: rotate 6s linear infinite;
+        }
+        
+        .hero-image-inner {
+            position: absolute;
+            inset: 2px;
+            background: var(--secondary-blue);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .hero-image-inner i {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            color: var(--light-blue);
+        }
+        
+        .hero-image-inner h3 {
+            font-size: 1.8rem;
+            text-align: center;
+            color: var(--text-light);
+        }
+        
+        .neon-link {
+            display: inline-block;
+            font-size: 1.2rem;
+            color: var(--light-blue);
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid var(--light-blue);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .neon-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(77, 176, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .neon-link:hover {
+            box-shadow: 0 0 15px var(--light-blue), 0 0 30px rgba(77, 176, 255, 0.5);
+            background: rgba(77, 176, 255, 0.1);
+        }
+        
+        .neon-link:hover::before {
+            left: 100%;
+        }
+        
+        /* 大赛信息部分 */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            background: linear-gradient(to right, #fff 0%, var(--light-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--highlight-blue);
+            border-radius: 2px;
+        }
+        
+        .info-section {
+            padding: 100px 10%;
+            background: rgba(18, 44, 84, 0.5);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background: rgba(30, 74, 141, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(77, 176, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(42, 125, 233, 0.3);
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--highlight-blue);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(77, 176, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 30px;
+            color: var(--light-blue);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .feature-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+        
+        .mission-section {
+            margin-top: 80px;
+            text-align: center;
+        }
+        
+        .mission-section h2 {
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: var(--light-blue);
+            background: linear-gradient(to right, #fff 0%, var(--light-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .missions {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .mission-card {
+            background: rgba(30, 74, 141, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            border: 1px solid rgba(77, 176, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .mission-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(77, 176, 255, 0.3);
+        }
+        
+        .mission-card i {
+            font-size: 2.5rem;
+            color: var(--light-blue);
+            margin-bottom: 20px;
+        }
+        
+        .mission-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .mission-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+        
+        /* 大赛分类部分 */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        .category-card {
+            background: rgba(30, 74, 141, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(77, 176, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(42, 125, 233, 0.3);
+            border-color: var(--light-blue);
+        }
+        
+        .category-card i {
+            font-size: 2.5rem;
+            color: var(--light-blue);
+            margin-bottom: 20px;
+        }
+        
+        .category-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+        
+        .category-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        
+        /* 页脚 */
+        footer {
+            background: var(--primary-blue);
+            padding: 30px 10%;
+            text-align: center;
+            border-top: 1px solid rgba(77, 176, 255, 0.1);
+        }
+        
+        .copyright {
+            padding-top: 20px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        
+        .footer-logo {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--light-blue);
+        }
+        
+        .official-link {
+            color: var(--light-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .official-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* 动画效果 */
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(77, 176, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(77, 176, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(77, 176, 255, 0);
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1100px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                padding-top: 80px;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+            }
+            
+            .hero-image {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                width: 100%;
+                max-width: 100%;
+                margin-top: 50px;
+                height: 400px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 科技感背景 -->
+    <div class="tech-bg" id="tech-bg"></div>
+    
+    <!-- 导航栏 -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+            <div class="logo-text">计算机设计大赛</div>
+        </div>
+        <nav class="nav-links">
+            <a href="#about">大赛介绍</a>
+            <a href="#categories">参赛类别</a>
+            <a href="#mission">大赛使命</a>
+        </nav>
+    </header>
+    
+    <!-- 主视觉区域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>中国大学生计算机设计大赛</h1>
+            <p>中国大学生计算机设计大赛始创于2008年，是由教育部高等学校计算机类专业教学指导委员会、软件工程专业教学指导委员会等单位联合主办的国家级赛事。大赛旨在激励大学生学习计算机知识、技术、技能的兴趣和潜能，提高运用信息技术解决实际问题的综合实践能力。</p>
+            <a href="https://jsjds.blcu.edu.cn/" class="neon-link">
+                访问官方网站 <i class="fas fa-external-link-alt"></i>
+            </a>
+        </div>
+        <div class="hero-image">
+            <div class="hero-image-inner">
+                <i class="fas fa-microchip"></i>
+                <h3>创新思维<br>技术实践</h3>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 大赛介绍 -->
+    <section class="info-section" id="about">
+        <div class="section-title">
+            <h2>大赛简介</h2>
+        </div>
+        <div class="section-content">
+            <p style="text-align: center; max-width: 900px; margin: 0 auto 50px; line-height: 1.8; font-size: 1.1rem;">
+                中国大学生计算机设计大赛（简称4C）是由教育部高等学校计算机类专业教学指导委员会、教育部高等学校软件工程专业教学指导委员会、教育部高等学校大学计算机课程教学指导委员会、教育部高等学校文科计算机基础教学指导分委员会、中国教育电视台联合主办。大赛以"以赛促学、以赛促教、以赛促创"为宗旨，已发展成为全国高校影响力最大的大学生计算机类赛事之一。
+            </p>
+        </div>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3>国家级赛事</h3>
+                <p>大赛是教育部官方认可的国家级A类赛事，自2008年创办以来，已成功举办16届，吸引了全国超过90%的本科院校参与。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>广泛参与</h3>
+                <p>每年吸引超过10万名大学生参赛，覆盖计算机科学与技术、软件工程、人工智能、数字媒体等多个专业领域。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>创新实践</h3>
+                <p>鼓励学生将计算机技术与各行业需求相结合，培养创新思维和实践能力，推动产学研深度融合。</p>
+            </div>
+        </div>
+        
+        <!-- 参赛类别 -->
+        <div class="section-title" id="categories" style="margin-top: 100px;">
+            <h2>参赛类别</h2>
+        </div>
+        
+        <div class="categories">
+            <div class="category-card">
+                <i class="fas fa-code"></i>
+                <h3>软件应用开发</h3>
+                <p>包括Web应用、移动应用、桌面软件、系统工具等各类软件系统的设计与开发</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-robot"></i>
+                <h3>人工智能应用</h3>
+                <p>机器学习、深度学习、计算机视觉、自然语言处理等AI技术在实际场景中的应用</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-gamepad"></i>
+                <h3>数字媒体设计</h3>
+                <p>游戏设计、动画制作、虚拟现实、交互设计等数字媒体作品</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-database"></i>
+                <h3>大数据应用</h3>
+                <p>数据挖掘、数据分析、数据可视化、大数据系统设计与实现</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-microchip"></i>
+                <h3>物联网应用</h3>
+                <p>智能硬件、嵌入式系统、传感器网络、物联网解决方案</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>信息安全</h3>
+                <p>网络安全、数据安全、密码学应用、安全防护系统设计</p>
+            </div>
+        </div>
+        
+        <!-- 大赛使命 -->
+        <div class="mission-section" id="mission">
+            <h2>大赛使命与价值</h2>
+            <div class="missions">
+                <div class="mission-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>提升教育质量</h3>
+                    <p>以赛促学、以赛促教，推动计算机教育教学改革，提升计算机教学质量</p>
+                </div>
+                <div class="mission-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>培养创新人才</h3>
+                    <p>激发学生创新潜能，培养具有实践能力和创新精神的复合型人才</p>
+                </div>
+                <div class="mission-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>促进产学融合</h3>
+                    <p>搭建校企合作平台，推动产学研协同创新，服务产业升级</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-logo">
+            <i class="fas fa-laptop-code"></i>
+        </div>
+        <h3 style="margin-bottom: 15px; color: var(--light-blue);">中国大学生计算机设计大赛</h3>
+           </footer>
+    
+    <script>
+        // 创建科技感背景网格
+        function createTechBackground() {
+            const techBg = document.getElementById('tech-bg');
+            
+            // 创建网格线
+            for (let i = 0; i < 30; i++) {
+                const horizontalLine = document.createElement('div');
+                horizontalLine.classList.add('grid-line', 'grid-horizontal');
+                horizontalLine.style.top = `${(i * 10)}%`;
+                techBg.appendChild(horizontalLine);
+            }
+            
+            for (let i = 0; i < 30; i++) {
+                const verticalLine = document.createElement('div');
+                verticalLine.classList.add('grid-line', 'grid-vertical');
+                verticalLine.style.left = `${(i * 5)}%`;
+                techBg.appendChild(verticalLine);
+            }
+            
+            // 创建浮动元素
+            for (let i = 0; i < 15; i++) {
+                const floatingElement = document.createElement('div');
+                floatingElement.classList.add('floating-element');
+                const size = Math.random() * 150 + 50;
+                floatingElement.style.width = `${size}px`;
+                floatingElement.style.height = `${size}px`;
+                floatingElement.style.top = `${Math.random() * 100}%`;
+                floatingElement.style.left = `${Math.random() * 100}%`;
+                floatingElement.style.animation = `float ${Math.random() * 10 + 10}s ease-in-out infinite`;
+                floatingElement.style.animationDelay = `${Math.random() * 5}s`;
+                techBg.appendChild(floatingElement);
+            }
+        }
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 添加卡片悬停效果
+        document.querySelectorAll('.feature-card, .mission-card, .category-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.zIndex = "10";
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.zIndex = "1";
+            });
+        });
+        
+        // 页面加载完成后执行
+        window.addEventListener('DOMContentLoaded', () => {
+            createTechBackground();
+        });
+    </script>
+</body>
+</html>

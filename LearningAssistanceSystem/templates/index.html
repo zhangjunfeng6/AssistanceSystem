@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文旅智能助学系统</title>
+    <link href="https://s4.zstatic.net/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0a1f44;
+            --secondary-blue: #1a3d7c;
+            --accent-blue: #00aaff;
+            --accent-cyan: #00ffff;
+            --light-blue: #4d79ff;
+            --dark-blue: #05142e;
+            --panel-bg: rgba(10, 25, 47, 0.9);
+            --card-bg: rgba(15, 35, 65, 0.8);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 50%, #0a2545 100%);
+            min-height: 100vh;
+            margin: 0;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+            font-size: 16px;
+        }
+
+        /* 粒子背景效果 */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* 科技网格背景 */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(0, 170, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 170, 255, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* 扫描线效果 */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.08),
+                rgba(0, 0, 0, 0.08) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 1;
+            animation: scanline 20s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+
+        /* 动态光晕效果 */
+        .glow-effect {
+            position: fixed;
+            top: 20%;
+            left: 15%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 170, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: glowPulse 5s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .glow-effect:nth-child(2) {
+            top: 70%;
+            left: 75%;
+            width: 400px;
+            height: 400px;
+            animation-delay: 2.5s;
+            background: radial-gradient(circle, rgba(77, 121, 255, 0.08) 0%, transparent 70%);
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.15); }
+        }
+
+        /* 主头部 */
+        .main-header {
+            width: 100%;
+            background: linear-gradient(180deg, rgba(10, 31, 68, 0.98) 0%, rgba(10, 31, 68, 0.92) 100%);
+            color: #fff;
+            padding: 50px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+            border-bottom: 1px solid rgba(0, 170, 255, 0.25);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            font-size: 4.5em;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 25px rgba(0, 255, 255, 0.9);
+            animation: logoPulse 3s infinite;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: logoRotate 10s linear infinite;
+        }
+
+        @keyframes logoPulse {
+            0% { text-shadow: 0 0 25px rgba(0, 255, 255, 0.9); }
+            50% { text-shadow: 0 0 40px rgba(0, 255, 255, 1), 0 0 60px rgba(0, 170, 255, 0.7); }
+            100% { text-shadow: 0 0 25px rgba(0, 255, 255, 0.9); }
+        }
+
+        @keyframes logoRotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .main-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5em;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin: 0 0 20px 0;
+            background: linear-gradient(to right, var(--accent-cyan), var(--light-blue), var(--accent-cyan));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s linear infinite;
+            position: relative;
+            display: inline-block;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .main-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--accent-cyan), var(--accent-blue), var(--accent-cyan), transparent);
+            border-radius: 3px;
+        }
+
+        .main-header h1::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(0, 255, 255, 0.5), transparent);
+        }
+
+        .main-header p {
+            font-size: 1.4em;
+            opacity: 0.9;
+            margin: 35px 0 35px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .system-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            font-size: 1.2em;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            background: rgba(0, 100, 200, 0.12);
+            padding: 16px 32px;
+            border-radius: 35px;
+            border: 1px solid rgba(0, 170, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 170, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .info-item:hover::before {
+            left: 100%;
+        }
+
+        .info-item:hover {
+            background: rgba(0, 100, 200, 0.22);
+            border-color: rgba(0, 255, 255, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 170, 255, 0.2);
+        }
+
+        .info-item i {
+            color: var(--accent-cyan);
+            font-size: 1.4em;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+        }
+
+        .user-count {
+            font-weight: bold;
+            color: var(--accent-cyan);
+            font-size: 1.3em;
+            transition: all 1s ease;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+        }
+
+        /* 主内容区域 - 卡片网格布局 */
+        .main-container {
+            max-width: 1500px;
+            width: 95%;
+            margin: 60px auto;
+            padding: 0 30px;
+            z-index: 20;
+            position: relative;
+        }
+
+        /* 一行三个卡片 */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            justify-items: center;
+        }
+
+        /* 模块卡片 */
+        .module-card {
+            width: 100%;
+            max-width: 450px;
+            background: var(--panel-bg);
+            border-radius: 30px;
+            border: 1px solid rgba(0, 170, 255, 0.25);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 100, 200, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 40px 35px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 22px;
+        }
+
+        /* 卡片左侧装饰线 */
+        .card-side-line {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-blue), var(--accent-cyan), var(--accent-blue));
+            border-radius: 3px 0 0 3px;
+            transform: scaleY(0);
+            transition: transform 0.5s ease;
+            transform-origin: top;
+        }
+
+        .module-card:hover .card-side-line {
+            transform: scaleY(1);
+        }
+
+        /* 卡片顶部装饰线 */
+        .card-top-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .module-card:hover .card-top-line {
+            opacity: 1;
+        }
+
+        /* 卡片背景光效 */
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: -60%;
+            right: -60%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 170, 255, 0.12) 0%, transparent 65%);
+            transition: all 0.5s ease;
+        }
+
+        .module-card:hover::before {
+            top: -20%;
+            right: -20%;
+            width: 120%;
+            height: 120%;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(0, 255, 255, 0.5);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 60px rgba(0, 170, 255, 0.3);
+        }
+
+        /* 图标区域 */
+        .module-icon-wrapper {
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .module-icon {
+            font-size: 4.5em;
+            color: var(--accent-cyan);
+            filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.7));
+            transition: all 0.4s ease;
+            display: block;
+        }
+
+        .module-card:hover .module-icon {
+            transform: scale(1.15) rotate(3deg);
+            filter: drop-shadow(0 0 35px rgba(0, 255, 255, 0.9));
+        }
+
+        /* 图标旋转边框 */
+        .module-icon-border {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110px;
+            height: 110px;
+            border: 2px solid rgba(0, 170, 255, 0.3);
+            border-radius: 50%;
+            animation: iconRotate 10s linear infinite;
+        }
+
+        .module-icon-border::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.9);
+        }
+
+        .module-icon-border::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(77, 121, 255, 0.8);
+        }
+
+        @keyframes iconRotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .module-card:hover .module-icon-border {
+            animation-duration: 5s;
+            border-color: rgba(0, 255, 255, 0.6);
+        }
+
+        /* 内容区域 */
+        .module-content {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .module-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2em;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .module-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            border-radius: 3px;
+        }
+
+        .module-desc {
+            font-size: 1.18em;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.85;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        /* 统计信息 */
+        .module-stats {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(0, 100, 200, 0.18);
+            padding: 14px 24px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 170, 255, 0.25);
+            font-size: 1.05em;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .module-card:hover .stat-item {
+            background: rgba(0, 130, 230, 0.3);
+            border-color: rgba(0, 255, 255, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .stat-item i {
+            color: var(--accent-blue);
+            font-size: 1.2em;
+        }
+
+        .stat-value {
+            color: var(--accent-cyan);
+            font-weight: 700;
+            font-size: 1.15em;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        /* 禁用卡片样式 */
+        .disabled-card {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .disabled-card:hover {
+            transform: none !important;
+            border-color: rgba(0, 170, 255, 0.25) !important;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 100, 200, 0.1) !important;
+        }
+
+        .disabled-card::before {
+            display: none;
+        }
+
+        .disabled-card .module-icon {
+            opacity: 0.6;
+            filter: none;
+        }
+
+        .disabled-card:hover .module-icon {
+            transform: none;
+        }
+
+        .disabled-card .module-title {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .disabled-card .module-desc {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .disabled-card .stat-item {
+            background: rgba(0, 100, 200, 0.1);
+            border-color: rgba(0, 170, 255, 0.15);
+        }
+
+        .disabled-card:hover .stat-item {
+            background: rgba(0, 100, 200, 0.1);
+            border-color: rgba(0, 170, 255, 0.15);
+            transform: none;
+        }
+
+        .disabled-card .card-side-line {
+            background: linear-gradient(180deg, rgba(0, 170, 255, 0.3), rgba(0, 170, 255, 0.1), rgba(0, 170, 255, 0.3));
+        }
+
+        /* 底部区域 */
+        .footer {
+            width: 100%;
+            background: rgba(5, 20, 46, 0.98);
+            padding: 50px 0;
+            text-align: center;
+            font-size: 1.15em;
+            color: rgba(255, 255, 255, 0.8);
+            border-top: 1px solid rgba(0, 170, 255, 0.2);
+            z-index: 10;
+            margin-top: 100px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-blue), var(--accent-cyan), transparent);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .tech-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        .tech-icon {
+            font-size: 3em;
+            color: var(--accent-cyan);
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.6));
+        }
+
+        .tech-icon:hover {
+            transform: translateY(-12px) scale(1.15);
+            color: var(--light-blue);
+            filter: drop-shadow(0 0 30px rgba(0, 170, 255, 0.9));
+        }
+
+        .copyright {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 1em;
+            letter-spacing: 1px;
+        }
+
+        /* 加载动画 */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.6s, visibility 0.6s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .loader-circle {
+            width: 120px;
+            height: 120px;
+            border: 8px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            border-top: 8px solid var(--accent-cyan);
+            animation: spin 1.5s linear infinite;
+            position: relative;
+        }
+
+        .loader-circle::after {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border: 5px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            border-top: 5px solid var(--accent-blue);
+            animation: spin 2s linear infinite reverse;
+        }
+
+        .loader-circle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.9);
+            animation: loaderPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes loaderPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.3); }
+        }
+
+        .loader-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-cyan);
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .loader-text::after {
+            content: '.';
+            animation: dots 1.5s infinite;
+        }
+
+        @keyframes dots {
+            0%, 60%, 100% { content: '.'; }
+            20% { content: '..'; }
+            40% { content: '...'; }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .modules-grid {
+                grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+                gap: 30px;
+            }
+
+            .main-header h1 {
+                font-size: 2.8em;
+            }
+
+            .module-card {
+                padding: 38px 30px;
+                gap: 28px;
+            }
+
+            .module-icon {
+                font-size: 4.8em;
+            }
+
+            .module-icon-border {
+                width: 120px;
+                height: 120px;
+            }
+
+            .module-title {
+                font-size: 1.8em;
+            }
+
+            .module-desc {
+                font-size: 1.12em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 40px 0;
+            }
+
+            .main-header h1 {
+                font-size: 2.2em;
+                letter-spacing: 2px;
+            }
+
+            .main-header p {
+                font-size: 1.15em;
+                margin: 25px 0;
+            }
+
+            .logo {
+                font-size: 3.5em;
+            }
+
+            .system-info {
+                gap: 20px;
+            }
+
+            .info-item {
+                padding: 12px 24px;
+                font-size: 1em;
+            }
+
+            .main-container {
+                margin: 45px auto;
+                padding: 0 20px;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .module-card {
+                padding: 30px 25px;
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+
+            .module-icon {
+                font-size: 4.2em;
+            }
+
+            .module-icon-border {
+                width: 110px;
+                height: 110px;
+            }
+
+            .module-title {
+                font-size: 1.7em;
+            }
+
+            .module-title::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .module-desc {
+                font-size: 1.08em;
+            }
+
+            .module-stats {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-header h1 {
+                font-size: 1.9em;
+            }
+
+            .logo {
+                font-size: 3em;
+            }
+
+            .module-icon {
+                font-size: 3.5em;
+            }
+
+            .module-icon-border {
+                width: 90px;
+                height: 90px;
+            }
+
+            .module-title {
+                font-size: 1.5em;
+            }
+
+            .module-desc {
+                font-size: 1.02em;
+            }
+
+            .stat-item {
+                padding: 10px 18px;
+                font-size: 0.95em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-circle"></div>
+            <div class="loader-text">文旅智能助学系统</div>
+        </div>
+    </div>
+    
+    <div id="particles-js"></div>
+    <div class="grid-overlay"></div>
+    <div class="scanlines"></div>
+    <div class="glow-effect"></div>
+    <div class="glow-effect"></div>
+    
+    <div class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo"><i class="fas fa-landmark"></i></div>
+                <h1>文旅智能助学系统</h1>
+            </div>
+            <p>文旅教育平台 · 人工智能驱动 · 沉浸式学习体验</p>
+            <div class="system-info">
+                <div class="info-item"><i class="fas fa-users"></i> 在线用户: <span id="userCount" class="user-count">512</span></div>
+                <div class="info-item"><i class="fas fa-sync-alt"></i> 系统状态: 运行中</div>
+                <div class="info-item"><i class="fas fa-shield-alt"></i> 安全等级: 一级</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-container">
+        <div class="modules-grid">
+            <!-- AI学伴模块 -->
+            <div class="module-card" onclick="window.open('/ai-companion', '_blank')">
+                <div class="card-side-line"></div>
+                <div class="card-top-line"></div>
+                <div class="module-icon-wrapper">
+                    <div class="module-icon-border"></div>
+                    <i class="fas fa-robot module-icon"></i>
+                </div>
+                <div class="module-content">
+                    <div class="module-title">AI学伴</div>
+                    <div class="module-desc">基于深度学习和自然语言处理技术，为文旅学科学生提供全天候智能问答服务。整合500+专业课程知识库，精准解答各类专业问题，支持多轮对话和上下文理解，让学习更高效。</div>
+                    <div class="module-stats">
+                        <div class="stat-item"><i class="fas fa-message-circle"></i><span class="stat-value">24/7</span> 在线</div>
+                        <div class="stat-item"><i class="fas fa-book"></i><span class="stat-value">500+</span> 课程</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 虚拟仿真模块 -->
+            <div class="module-card" onclick="window.open('虚拟仿真.html', '_blank')">
+                <div class="card-side-line"></div>
+                <div class="card-top-line"></div>
+                <div class="module-icon-wrapper">
+                    <div class="module-icon-border"></div>
+                    <i class="fas fa-vr-cardboard module-icon"></i>
+                </div>
+                <div class="module-content">
+                    <div class="module-title">虚拟仿真</div>
+                    <div class="module-desc">提供高度真实的文旅场景模拟，覆盖邮轮研学、会展策划、景区管理等多个领域。在安全环境中进行实践操作和技能训练，支持多人协同和实时反馈，提升实践能力。</div>
+                    <div class="module-stats">
+                        <div class="stat-item"><i class="fas fa-cube"></i><span class="stat-value">20+</span> 场景</div>
+                        <div class="stat-item"><i class="fas fa-users"></i><span class="stat-value">多人</span> 协同</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 学术研究模块 -->
+            <div class="module-card" onclick="window.open('学术研究.html', '_blank')">
+                <div class="card-side-line"></div>
+                <div class="card-top-line"></div>
+                <div class="module-icon-wrapper">
+                    <div class="module-icon-border"></div>
+                    <i class="fas fa-flask module-icon"></i>
+                </div>
+                <div class="module-content">
+                    <div class="module-title">学术研究</div>
+                    <div class="module-desc">提供文旅学科前沿研究动态、学者成果和权威数据资源。助力学术创新与科研项目开展，支持科研事务全流程管理，包括文献检索、课题申报和成果管理。</div>
+                    <div class="module-stats">
+                        <div class="stat-item"><i class="fas fa-database"></i><span class="stat-value">10万+</span> 文献</div>
+                        <div class="stat-item"><i class="fas fa-bell"></i><span class="stat-value">智能</span> 推送</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 课程资源模块 -->
+            <div class="module-card" onclick="window.open('课程资源.html', '_blank')">
+                <div class="card-side-line"></div>
+                <div class="card-top-line"></div>
+                <div class="module-icon-wrapper">
+                    <div class="module-icon-border"></div>
+                    <i class="fas fa-book-open module-icon"></i>
+                </div>
+                <div class="module-content">
+                    <div class="module-title">课程资源</div>
+                    <div class="module-desc">整合国内优质文旅学科课程资源，提供系统化学习路径和趣味性知识闯关。包含精品课程平台、知识闯关和课程相关资源，支持个性化学习推荐。</div>
+                    <div class="module-stats">
+                        <div class="stat-item"><i class="fas fa-graduation-cap"></i><span class="stat-value">100+</span> 课程</div>
+                        <div class="stat-item"><i class="fas fa-gamepad"></i><span class="stat-value">趣味</span> 闯关</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 大学生竞赛模块 -->
+            <div class="module-card" onclick="window.open('大学生竞赛.html', '_blank')">
+                <div class="card-side-line"></div>
+                <div class="card-top-line"></div>
+                <div class="module-icon-wrapper">
+                    <div class="module-icon-border"></div>
+                    <i class="fas fa-trophy module-icon"></i>
+                </div>
+                <div class="module-content">
+                    <div class="module-title">大学生竞赛</div>
+                    <div class="module-desc">汇集文旅相关领域多项权威赛事，提供竞赛信息、报名通道和作品提交服务。助力学生展示才华、提升能力、赢取荣誉，支持赛事全流程管理。</div>
+                    <div class="module-stats">
+                        <div class="stat-item"><i class="fas fa-award"></i><span class="stat-value">15+</span> 赛事</div>
+                        <div class="stat-item"><i class="fas fa-users"></i><span class="stat-value">1万+</span> 参赛</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 待扩展模块 -->
+            <div class="module-card disabled-card">
+                <div class="card-side-line"></div>
+                <div class="card-top-line"></div>
+                <div class="module-icon-wrapper">
+                    <div class="module-icon-border"></div>
+                    <i class="fas fa-inbox module-icon"></i>
+                </div>
+                <div class="module-content">
+                    <div class="module-title">待扩展</div>
+                    <div class="module-desc">更多精彩功能正在开发中，敬请期待。我们将不断丰富系统功能，为文旅学科学生提供更全面的学习支持和服务。</div>
+                    <div class="module-stats">
+                        <div class="stat-item"><i class="fas fa-clock"></i><span class="stat-value">开发中</span></div>
+                        <div class="stat-item"><i class="fas fa-star"></i><span class="stat-value">敬请期待</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <div class="footer-content">
+            <div class="tech-icons">
+                <i class="fab fa-react tech-icon"></i>
+                <i class="fab fa-python tech-icon"></i>
+                <i class="fas fa-robot tech-icon"></i>
+                <i class="fas fa-cloud tech-icon"></i>
+                <i class="fas fa-database tech-icon"></i>
+                <i class="fas fa-vr-cardboard tech-icon"></i>
+            </div>
+            
+            <div class="copyright">
+                文旅智能助学系统 | 教育信息化重点项目 | 科技创新工程
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 加载动画隐藏
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1800);
+            
+            // 粒子背景实现
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.id = 'particles-js';
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.zIndex = '-1';
+            document.body.appendChild(canvas);
+            
+            // 设置canvas尺寸
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            // 粒子配置
+            const particles = [];
+            const particleCount = 120;
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 3 + 1,
+                    speedX: (Math.random() - 0.5) * 0.6,
+                    speedY: (Math.random() - 0.5) * 0.6,
+                    color: `rgba(77, 121, 255, ${Math.random() * 0.35 + 0.1})`
+                });
+            }
+            
+            // 绘制粒子
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // 绘制连线
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 200) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(0, 170, 255, ${0.15 * (1 - distance/200)})`;
+                            ctx.lineWidth = 1;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                
+                // 绘制粒子
+                particles.forEach(particle => {
+                    ctx.beginPath();
+                    ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = particle.color;
+                    ctx.fill();
+                    
+                    // 绘制粒子光晕
+                    ctx.beginPath();
+                    ctx.arc(particle.x, particle.y, particle.radius * 2.5, 0, Math.PI * 2);
+                    ctx.fillStyle = particle.color.replace('0.35', '0.1').replace('0.1', '0.05');
+                    ctx.fill();
+                    
+                    // 移动粒子
+                    particle.x += particle.speedX;
+                    particle.y += particle.speedY;
+                    
+                    // 边界检查
+                    if (particle.x > canvas.width || particle.x < 0) particle.speedX = -particle.speedX;
+                    if (particle.y > canvas.height || particle.y < 0) particle.speedY = -particle.speedY;
+                });
+                
+                requestAnimationFrame(draw);
+            }
+            
+            draw();
+            
+            // 动态用户计数 - 在500上下浮动
+            const userCountElement = document.getElementById('userCount');
+            let count = 512;
+            let direction = 1;
+            
+            function updateUserCount() {
+                const change = Math.floor(Math.random() * 8) + 1;
+                
+                if (Math.random() > 0.7) {
+                    direction *= -1;
+                }
+                
+                count += change * direction;
+                
+                // 确保在450-550范围内
+                if (count < 450) {
+                    count = 450;
+                    direction = 1;
+                } else if (count > 550) {
+                    count = 550;
+                    direction = -1;
+                }
+                
+                userCountElement.textContent = count;
+                
+                const nextUpdate = Math.random() * 2500 + 1000;
+                setTimeout(updateUserCount, nextUpdate);
+            }
+            
+            updateUserCount();
+        });
+    </script>
+</body>
+</html>

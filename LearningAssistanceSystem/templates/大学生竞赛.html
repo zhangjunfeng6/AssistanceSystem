@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高校竞赛平台 - 科技风格展示</title>
+    <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c0e2b, #1a1f4d, #0c1446);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* 星空背景效果 */
+        #space-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* 粒子效果 */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* 头部样式 */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #a0b3ff;
+            line-height: 1.6;
+        }
+        
+        /* 卡片容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* 3D悬浮卡片 */
+        .card {
+            height: 280px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        /* 渐变玻璃拟态效果 */
+        .card-front {
+            background: rgba(20, 30, 70, 0.3);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(92, 119, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 10, 70, 0.4),
+                        inset 0 0 15px rgba(100, 150, 255, 0.1);
+            transform: rotateY(0deg);
+        }
+        
+        .card-back {
+            background: rgba(15, 25, 60, 0.4);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(92, 119, 255, 0.3);
+            transform: rotateY(180deg);
+            justify-content: space-around;
+            padding: 20px;
+        }
+        
+        /* AI元素 */
+        .ai-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 10px rgba(79, 172, 254, 0.7));
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #e0f0ff;
+        }
+        
+        .card-front p {
+            color: #b0c5ff;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .card-back p {
+            color: #a0b3ff;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            border-radius: 50px;
+            color: #0c1446;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1rem;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.6);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .card {
+                height: 260px;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        .delay-5 { animation-delay: 1.0s; }
+        .delay-6 { animation-delay: 1.2s; }
+        .delay-7 { animation-delay: 1.4s; }
+        .delay-8 { animation-delay: 1.6s; }
+        
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7d8fc9;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .footer p {
+            max-width: 600px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+        
+        /* 链接提示 */
+        .link-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: rgba(160, 179, 255, 0.7);
+            font-size: 0.85rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 星空背景 -->
+    <canvas id="space-background"></canvas>
+    
+    <!-- 粒子效果 -->
+    <canvas id="particles"></canvas>
+    
+    <!-- 头部区域 -->
+    <div class="header">
+        <h1>高校文旅知名竞赛平台</h1>
+        <p>汇聚全国顶尖高校赛事，提供创新创意展示舞台，助力学生实现梦想</p>
+    </div>
+    
+    <!-- 卡片容器 -->
+    <div class="container">
+        <!-- 全国高校商业精英挑战赛 -->
+        <div class="card floating" data-link="全国高校商业精英挑战赛.html">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="ai-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>全国高校商业精英挑战赛</h3>
+                    <p>培养商业精英，提升实战能力</p>
+                    <div class="link-hint">点击卡片查看详情</div>
+                </div>
+                <div class="card-back">
+                    <h3>全国高校商业精英挑战赛</h3>
+                    <p>面向全国高校学生的顶级商业赛事，涵盖市场营销、国际贸易、品牌策划等多个领域</p>
+                    <div class="btn">查看详情</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 全国大学生红色旅游创意策划大赛 -->
+        <div class="card floating delay-1" data-link="全国大学生红色旅游创意策划大赛.html">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="ai-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>全国大学生红色旅游创意策划大赛</h3>
+                    <p>传承红色基因，创新旅游策划</p>
+                    <div class="link-hint">点击卡片查看详情</div>
+                </div>
+                <div class="card-back">
+                    <h3>全国大学生红色旅游创意策划大赛</h3>
+                    <p>结合红色文化资源，激发大学生创新思维，推动红色旅游高质量发展</p>
+                    <div class="btn">查看详情</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 中国大学生计算机设计大赛 -->
+        <div class="card floating delay-2" data-link="中国大学生计算机设计大赛.html">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="ai-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>中国大学生计算机设计大赛</h3>
+                    <p>激发创新思维，展示技术才能</p>
+                    <div class="link-hint">点击卡片查看详情</div>
+                </div>
+                <div class="card-back">
+                    <h3>中国大学生计算机设计大赛</h3>
+                    <p>涵盖软件应用、人工智能、数字媒体等多个领域的国家级计算机设计竞赛</p>
+                    <div class="btn">查看详情</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 全国大学生人力资源管理综合能力竞赛 -->
+        <div class="card floating delay-3" data-link="全国大学生人力资源管理综合能力竞赛.html">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="ai-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>全国大学生人力资源管理综合能力竞赛</h3>
+                    <p>提升HR综合能力，培养管理人才</p>
+                    <div class="link-hint">点击卡片查看详情</div>
+                </div>
+                <div class="card-back">
+                    <h3>全国大学生人力资源管理综合能力竞赛</h3>
+                    <p>面向人力资源管理及相关专业学生的全国性赛事，培养专业人才</p>
+                    <div class="btn">查看详情</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 全国大学生电子商务 “三创” 挑战赛.html -->
+        <div class="card floating delay-4" data-link="全国大学生电子商务 “三创” 挑战赛.html">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="ai-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>全国大学生电子商务“三创”挑战赛</h3>
+                    <p>创新引领未来，创业成就梦想</p>
+                    <div class="link-hint">点击卡片查看详情</div>
+                </div>
+                <div class="card-back">
+                    <h3>全国大学生电子商务“三创”挑战赛</h3>
+                    <p>激发大学生兴趣与潜能，培养创新意识、创意思维、创业能力</p>
+                    <div class="btn">查看详情</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 挑战杯 -->
+        <div class="card floating delay-5" data-link="挑战杯.html">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="ai-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>挑战杯</h3>
+                    <p>中国大学生科技创新“奥林匹克”</p>
+                    <div class="link-hint">点击卡片查看详情</div>
+                </div>
+                <div class="card-back">
+                    <h3>挑战杯</h3>
+                    <p>全国最具代表性、权威性、示范性、导向性的大学生竞赛</p>
+                    <div class="btn">查看详情</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 全国大学生乡村振兴创意大赛 -->
+        <div class="card floating delay-6" data-link="全国大学生乡村振兴创意大赛.html">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="ai-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>全国大学生乡村振兴创意大赛</h3>
+                    <p>助力乡村振兴，贡献青春智慧</p>
+                    <div class="link-hint">点击卡片查看详情</div>
+                </div>
+                <div class="card-back">
+                    <h3>全国大学生乡村振兴创意大赛</h3>
+                    <p>引导大学生深入乡村，用创新创意服务乡村振兴战略</p>
+                    <div class="btn">查看详情</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 全国大学生市场调查与分析大赛 -->
+        <div class="card floating delay-7" data-link="全国大学生市场调查与分析大赛.html">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="ai-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>全国大学生市场调查与分析大赛</h3>
+                    <p>洞察市场趋势，提升分析能力</p>
+                    <div class="link-hint">点击卡片查看详情</div>
+                </div>
+                <div class="card-back">
+                    <h3>全国大学生市场调查与分析大赛</h3>
+                    <p>培养大学生市场调查、数据分析及解决实际问题能力的专业赛事</p>
+                    <div class="btn">查看详情</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <div class="footer">
+        <p>高校文旅学科竞赛平台 | 科技赋能教育，创新引领未来 | 为大学生提供竞赛信息与资源</p>
+        <p>本平台汇集全国文旅学科顶尖高校赛事，助力学生成长与创新</p>
+    </div>
+    
+    <script>
+        // 创建星空背景
+        const spaceCanvas = document.getElementById('space-background');
+        const spaceCtx = spaceCanvas.getContext('2d');
+        
+        // 设置canvas尺寸为窗口大小
+        function resizeCanvas() {
+            spaceCanvas.width = window.innerWidth;
+            spaceCanvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // 创建星星
+        const stars = [];
+        const starCount = 300;
+        
+        for (let i = 0; i < starCount; i++) {
+            stars.push({
+                x: Math.random() * spaceCanvas.width,
+                y: Math.random() * spaceCanvas.height,
+                radius: Math.random() * 1.5,
+                opacity: Math.random(),
+                speed: Math.random() * 0.05
+            });
+        }
+        
+        // 绘制星空
+        function drawStars() {
+            spaceCtx.clearRect(0, 0, spaceCanvas.width, spaceCanvas.height);
+            spaceCtx.fillStyle = '#0c0e2b';
+            spaceCtx.fillRect(0, 0, spaceCanvas.width, spaceCanvas.height);
+            
+            stars.forEach(star => {
+                spaceCtx.beginPath();
+                spaceCtx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                spaceCtx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+                spaceCtx.fill();
+                
+                // 星星闪烁效果
+                star.opacity += star.speed;
+                if (star.opacity > 1 || star.opacity < 0) {
+                    star.speed = -star.speed;
+                }
+            });
+            
+            requestAnimationFrame(drawStars);
+        }
+        
+        drawStars();
+        
+        // 粒子效果
+        const particlesCanvas = document.getElementById('particles');
+        const particlesCtx = particlesCanvas.getContext('2d');
+        
+        particlesCanvas.width = window.innerWidth;
+        particlesCanvas.height = window.innerHeight;
+        
+        window.addEventListener('resize', () => {
+            particlesCanvas.width = window.innerWidth;
+            particlesCanvas.height = window.innerHeight;
+        });
+        
+        // 创建粒子
+        const particleCount = 80;
+        const particles = [];
+        
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * particlesCanvas.width,
+                y: Math.random() * particlesCanvas.height,
+                radius: Math.random() * 2 + 1,
+                speedX: (Math.random() - 0.5) * 0.5,
+                speedY: (Math.random() - 0.5) * 0.5,
+                color: `rgba(${Math.floor(Math.random() * 100 + 100)}, 
+                         ${Math.floor(Math.random() * 150 + 100)}, 
+                         ${Math.floor(Math.random() * 255)}, 
+                         ${Math.random() * 0.5 + 0.2})`
+            });
+        }
+        
+        // 绘制粒子
+        function drawParticles() {
+            particlesCtx.clearRect(0, 0, particlesCanvas.width, particlesCanvas.height);
+            
+            particles.forEach(particle => {
+                particlesCtx.beginPath();
+                particlesCtx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                particlesCtx.fillStyle = particle.color;
+                particlesCtx.fill();
+                
+                // 粒子移动
+                particle.x += particle.speedX;
+                particle.y += particle.speedY;
+                
+                // 边界检查
+                if (particle.x < 0 || particle.x > particlesCanvas.width) {
+                    particle.speedX = -particle.speedX;
+                }
+                
+                if (particle.y < 0 || particle.y > particlesCanvas.height) {
+                    particle.speedY = -particle.speedY;
+                }
+                
+                // 绘制粒子间的连线
+                for (let j = 0; j < particles.length; j++) {
+                    const dx = particle.x - particles[j].x;
+                    const dy = particle.y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 150) {
+                        particlesCtx.beginPath();
+                        particlesCtx.strokeStyle = `rgba(100, 150, 255, ${0.2 * (1 - distance/150)})`;
+                        particlesCtx.lineWidth = 0.5;
+                        particlesCtx.moveTo(particle.x, particle.y);
+                        particlesCtx.lineTo(particles[j].x, particles[j].y);
+                        particlesCtx.stroke();
+                    }
+                }
+            });
+            
+            requestAnimationFrame(drawParticles);
+        }
+        
+        drawParticles();
+        
+        // 添加卡片悬停效果增强
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const cardRect = card.getBoundingClientRect();
+                const x = e.clientX - cardRect.left;
+                const y = e.clientY - cardRect.top;
+                
+                const centerX = cardRect.width / 2;
+                const centerY = cardRect.height / 2;
+                
+                const angleY = (x - centerX) / 25;
+                const angleX = (centerY - y) / 25;
+                
+                card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) scale(1.05)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+        
+        // 卡片点击跳转功能
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                const link = this.getAttribute('data-link');
+                if (link) {
+                    window.open(link, '_self');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

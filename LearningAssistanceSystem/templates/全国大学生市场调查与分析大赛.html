@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全国大学生市场调查与分析大赛</title>
+    <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c1445 0%, #1a237e 30%, #283593 70%, #3949ab 100%);
+            color: #e0f7fa;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* 粒子背景效果 */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* 头部导航 */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(64, 224, 208, 0.3);
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #40e0d0;
+            text-shadow: 0 0 10px rgba(64, 224, 208, 0.7);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #40e0d0, #20b2aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(64, 224, 208, 0.5);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #e0f7fa;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(64, 224, 208, 0.2);
+            box-shadow: 0 0 15px rgba(64, 224, 208, 0.3);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 15px;
+            width: 0;
+            height: 2px;
+            background: #40e0d0;
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: calc(100% - 30px);
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            margin-bottom: 60px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(64, 224, 208, 0.7);
+            background: linear-gradient(to right, #40e0d0, #20b2aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s infinite alternate;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            color: #bbdefb;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #00bcd4, #40e0d0);
+            color: #0c1445;
+            padding: 14px 35px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 188, 212, 0.6);
+        }
+        
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .cta-button:hover::after {
+            left: 100%;
+        }
+        
+        /* 卡片区域 */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 60px 0 40px;
+            color: #e0f7fa;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #00bcd4, #40e0d0);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .card {
+            background: rgba(13, 19, 61, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: 0 8px 32px rgba(2, 12, 27, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(64, 224, 208, 0.2);
+            position: relative;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 188, 212, 0.3);
+            border: 1px solid rgba(64, 224, 208, 0.5);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #00bcd4, #40e0d0);
+        }
+        
+        .card-icon {
+            text-align: center;
+            font-size: 3.5rem;
+            padding: 25px 0 15px;
+            color: #40e0d0;
+            text-shadow: 0 0 15px rgba(64, 224, 208, 0.7);
+        }
+        
+        .card-content {
+            padding: 20px 30px 30px;
+        }
+        
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #40e0d0;
+        }
+        
+        .card p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #bbdefb;
+            margin-bottom: 20px;
+        }
+        
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            padding: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #00bcd4, #40e0d0);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background: rgba(13, 19, 61, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(2, 12, 27, 0.4);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(64, 224, 208, 0.2);
+        }
+        
+        .timeline-content h4 {
+            color: #40e0d0;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .timeline-content p {
+            color: #bbdefb;
+            line-height: 1.6;
+        }
+        
+        .timeline-date {
+            position: absolute;
+            top: 20px;
+            width: 100px;
+            padding: 8px;
+            text-align: center;
+            border-radius: 20px;
+            background: linear-gradient(45deg, #00bcd4, #40e0d0);
+            color: #0c1445;
+            font-weight: bold;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-date {
+            right: -120px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-date {
+            left: -120px;
+        }
+        
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(64, 224, 208, 0.3);
+            margin-top: 40px;
+            font-size: 1.1rem;
+            color: #bbdefb;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .footer-links a {
+            color: #40e0d0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            text-shadow: 0 0 10px rgba(64, 224, 208, 0.8);
+            transform: translateY(-3px);
+        }
+        
+        /* 动画效果 */
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 10px rgba(64, 224, 208, 0.7);
+            }
+            100% {
+                text-shadow: 0 0 25px rgba(64, 224, 208, 0.9), 0 0 50px rgba(64, 224, 208, 0.6);
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+                left: 0 !important;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-date,
+            .timeline-item:nth-child(odd) .timeline-date {
+                left: 10px;
+                right: auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <div id="particles-js"></div>
+    
+    <div class="container">
+        <!-- 头部导航 -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="logo-text">市调大赛</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">首页</a></li>
+                    <li><a href="#">赛事介绍</a></li>
+                    <li><a href="#">参赛指南</a></li>
+                    <li><a href="#">往届回顾</a></li>
+                    <li><a href="#">联系我们</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <!-- 英雄区域 -->
+        <section class="hero">
+            <h1>全国大学生市场调查与分析大赛</h1>
+            <p>教育部高等学校统计学类专业教学指导委员会与中国商业统计学会共同主办的全国性专业赛事</p>
+            <p>培养大学生创新实践能力，提升组织策划、调查实施和数据处理分析能力</p>
+            <!-- 修改点：移除了target="_blank"属性 -->
+            <a href="http://www.china-cssc.org/list-57-1.html" class="cta-button">
+                立即参赛 <i class="fas fa-arrow-right"></i>
+            </a>
+        </section>
+        
+        <!-- 大赛介绍 -->
+        <h2 class="section-title">大赛介绍</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="card-content">
+                    <h3>赛事背景</h3>
+                    <p>全国大学生市场调查与分析大赛自2010年启动以来，已成功举办13届，累计有4500多校(次)、55万多人参赛。大赛已被纳入全国高校学科竞赛排行榜，是国内一流的全国性大赛。</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div class="card-content">
+                    <h3>大赛宗旨</h3>
+                    <p>引导大学生创新和实践，提高学生的组织、策划、调查实施和数据处理与分析等专业实战能力，培养学生的社会责任感、服务意识、市场敏锐度和团队协作精神。</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="card-content">
+                    <h3>参赛对象</h3>
+                    <p>全国各高校全日制在校本科生、研究生均可报名参赛。大赛设置本科组和研究生组两个组别，本科生和研究生可单独组队也可混合组队。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 赛事亮点 -->
+        <h2 class="section-title">赛事亮点</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="card-content">
+                    <h3>专业性强</h3>
+                    <p>大赛内容涵盖市场调查与分析全流程，包括方案设计、问卷设计、实地调查、数据处理、分析建模、报告撰写等环节，全面检验学生专业能力。</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="card-content">
+                    <h3>企业参与</h3>
+                    <p>众多知名企业提供真实项目选题，并派出专家参与评审，优秀作品有机会获得企业实习或就业机会，实现产教融合。</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-globe-asia"></i>
+                </div>
+                <div class="card-content">
+                    <h3>国际接轨</h3>
+                    <p>大赛优秀团队将代表中国大陆地区参加海峡两岸大学生市场调查与分析大赛总决赛，或参加国际商业统计与管理会议。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 赛事流程 -->
+        <h2 class="section-title">赛事流程</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">10月-12月</div>
+                <div class="timeline-content">
+                    <h4>报名与知识赛</h4>
+                    <p>参赛学生网上报名，参加个人知识赛网考。网考通过率取本校实际参加网考人数的70%，网考合格学生可自愿申请中国商业统计学会颁发的全国市场调查与分析专业技能证书。</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">次年1月-3月</div>
+                <div class="timeline-content">
+                    <h4>校级实践赛</h4>
+                    <p>网考通过的学生自行组队参加实践赛（每个团队3-5人），参加校级选拔赛。各校按网考通过人数除以20计算选拔团队数量，选拔优秀团队参加省赛。</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">次年4月</div>
+                <div class="timeline-content">
+                    <h4>省级选拔赛</h4>
+                    <p>各参赛校团队参加省赛，省赛组委会按大赛组委会制定的统一竞赛规则和评分标准选择优胜团队参加全国总决赛。</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">次年5月</div>
+                <div class="timeline-content">
+                    <h4>全国总决赛</h4>
+                    <p>全国总决赛拟于次年5月底在天津财经大学（研究生组）和哈尔滨市（本科组）举行，评选出全国赛奖项。</p>
+                </div>
+            </div>
+        </div>
+        
+          </div>
+    
+    <!-- 粒子背景脚本 -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // 粒子背景配置
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: "#40e0d0" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#40e0d0",
+                        opacity: 0.3,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out"
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "repulse" },
+                        onclick: { enable: true, mode: "push" }
+                    }
+                },
+                retina_detect: true
+            });
+            
+            // 添加滚动动画效果
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

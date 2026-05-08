@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI学伴 - 管小科智能助学系统</title>
+    <link href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a192f;
+            --primary-blue: #112240;
+            --accent-blue: #4da6ff; /* 调整为蓝色 */
+            --accent-light: #8892b0;
+            --text-light: #ccd6f6;
+            --card-bg: rgba(17, 34, 64, 0.8);
+            --success-color: #4da6ff; /* 调整为蓝色 */
+            --error-color: #ff5555;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a192f, #0d1b36);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 背景装饰元素 */
+        .bg-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .bg-element {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(77, 166, 255, 0.1) 0%, rgba(77, 166, 255, 0) 70%);
+            filter: blur(50px);
+        }
+        
+        .bg-element:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            top: 10%;
+            left: 5%;
+        }
+        
+        .bg-element:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            bottom: 15%;
+            right: 10%;
+        }
+        
+        .bg-element:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            top: 40%;
+            right: 20%;
+        }
+        
+        .container {
+            background: rgba(10, 25, 47, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            display: flex;
+            overflow: hidden;
+            border: 1px solid rgba(77, 166, 255, 0.2);
+        }
+        
+        .sidebar {
+            width: 320px;
+            background: var(--card-bg);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(77, 166, 255, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-blue), #3d8be6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        
+        .features {
+            background: rgba(10, 25, 47, 0.5);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(77, 166, 255, 0.1);
+        }
+        
+        .features h2 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--accent-blue);
+        }
+        
+        .features h2 i {
+            color: var(--accent-blue);
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            padding: 12px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border-bottom: 1px solid rgba(136, 146, 176, 0.1);
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list li i {
+            color: var(--accent-blue);
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .stats {
+            background: rgba(10, 25, 47, 0.5);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: auto;
+            border: 1px solid rgba(77, 166, 255, 0.1);
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 0.95rem;
+        }
+        
+        .stat-value {
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(10, 25, 47, 0.3);
+        }
+        
+        .chat-container {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            margin: 20px 0 40px;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid rgba(77, 166, 255, 0.1);
+        }
+        
+        .welcome-message h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+        }
+        
+        .welcome-message p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 10px;
+            opacity: 0.9;
+            text-align: justify;
+            text-justify: inter-character;
+        }
+        
+        .message {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message.user {
+            justify-content: flex-end;
+        }
+        
+        .message.assistant {
+            justify-content: flex-start;
+        }
+        
+        .message-content {
+            max-width: 75%;
+            padding: 18px 22px;
+            border-radius: 18px;
+            position: relative;
+            word-wrap: break-word;
+            line-height: 1.5;
+            font-size: 1.05rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message.user .message-content {
+            background: linear-gradient(135deg, #1e4b7a, #112240);
+            color: var(--text-light);
+            border-bottom-right-radius: 5px;
+            border: 1px solid rgba(77, 166, 255, 0.2);
+        }
+        
+        .message.assistant .message-content {
+            background: rgba(23, 42, 69, 0.8);
+            color: var(--text-light);
+            border: 1px solid rgba(77, 166, 255, 0.2);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 12px;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message.user .message-icon {
+            background: linear-gradient(135deg, #1e4b7a, #112240);
+            color: var(--accent-blue);
+        }
+        
+        .message.assistant .message-icon {
+            background: var(--accent-blue);
+            color: var(--primary-dark);
+        }
+        
+        .input-container {
+            padding: 20px 30px;
+            background: rgba(10, 25, 47, 0.5);
+            border-top: 1px solid rgba(77, 166, 255, 0.1);
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+        }
+        
+        .input-field {
+            flex: 1;
+            position: relative;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(17, 34, 64, 0.8);
+            border: 2px solid rgba(77, 166, 255, 0.2);
+            border-radius: 25px;
+            font-size: 1.05rem;
+            resize: none;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            min-height: 60px;
+            max-height: 150px;
+            color: var(--text-light);
+        }
+        
+        textarea::placeholder {
+            color: rgba(136, 146, 176, 0.7);
+        }
+        
+        textarea:focus {
+            background: rgba(23, 42, 69, 0.8);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(77, 166, 255, 0.2);
+        }
+        
+        .send-btn {
+            background: linear-gradient(135deg, var(--accent-blue), #3d8be6);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 5px 15px rgba(77, 166, 255, 0.3);
+        }
+        
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 7px 20px rgba(77, 166, 255, 0.4);
+        }
+        
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .loading {
+            display: none;
+            padding: 20px;
+            color: var(--accent-light);
+            text-align: center;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .typing-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .error-message {
+            background: rgba(255, 85, 85, 0.15);
+            color: #ff8a8a;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 85, 85, 0.3);
+        }
+        
+        .example-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .question-chip {
+            background: rgba(77, 166, 255, 0.1);
+            border: 1px solid rgba(77, 166, 255, 0.3);
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .question-chip:hover {
+            background: rgba(77, 166, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid rgba(77, 166, 255, 0.1);
+            }
+            
+            .stats {
+                display: none;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 16px;
+            }
+            
+            .sidebar, .chat-container, .input-container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .message-content {
+                max-width: 90%;
+                padding: 15px 18px;
+                font-size: 1rem;
+            }
+            
+            .message-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+            
+            .send-btn {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .example-questions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        /* 滚动条样式 */
+        .chat-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .chat-container::-webkit-scrollbar-track {
+            background: rgba(10, 25, 47, 0.3);
+            border-radius: 4px;
+        }
+        
+        .chat-container::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 4px;
+        }
+        
+        .tech-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(10, 25, 47, 0.8) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(10, 25, 47, 0.8) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .pulse {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(77, 166, 255, 0.7);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(77, 166, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(77, 166, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(77, 166, 255, 0);
+            }
+        }
+        
+        .gradient-line {
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--accent-blue), transparent);
+            margin: 15px 0;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景装饰元素 -->
+    <div class="bg-elements">
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+    </div>
+    
+    <!-- 科技网格 -->
+    <div class="tech-grid"></div>
+    
+    <!-- 动态脉冲点 -->
+    <div class="pulse" style="top: 15%; left: 20%;"></div>
+    <div class="pulse" style="top: 70%; left: 80%; animation-delay: 1s;"></div>
+    <div class="pulse" style="top: 40%; left: 40%; animation-delay: 0.5s;"></div>
+    
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i> <!-- 学士帽图标 -->
+                </div>
+                <h1>AI学伴</h1>
+                <p>智能学习助手，全天候为您服务</p>
+            </div>
+            
+            <div class="features">
+                <h2><i class="fas fa-lightbulb"></i> 功能亮点</h2>
+                <ul class="feature-list">
+                    <li>
+                        <i class="fas fa-book"></i>
+                        <span>500+专业课程知识库支持</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>校园生活助手</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-heart"></i>
+                        <span>情感支持与心理安慰</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-bolt"></i>
+                        <span>深度学习与自然语言处理</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-history"></i>
+                        <span>24/7全天候智能问答</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span>服务用户</span>
+                    <span class="stat-value">15,000+</span>
+                </div>
+                <div class="stat-item">
+                    <span>累计解答</span>
+                    <span class="stat-value">320,000+</span>
+                </div>
+                <div class="stat-item">
+                    <span>课程覆盖</span>
+                    <span class="stat-value">500+</span>
+                </div>
+                <div class="stat-item">
+                    <span>满意度</span>
+                    <span class="stat-value">98.7%</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 主聊天区域 -->
+        <div class="main-content">
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message">
+                    <h2>欢迎使用AI学伴！</h2>
+                    <p>我是您的专属智能学习助手，基于深度学习和自然语言处理技术，整合了500+专业课程知识库和最新研究成果。无论是课程知识、校园生活还是情感支持，我都能为您提供专业帮助。24小时在线，随时为您服务！</p>
+                    
+                    <div class="gradient-line"></div>
+                    
+                    <div style="margin-top: 25px; color: var(--accent-blue); font-style: italic;">
+                        <i class="fas fa-comment-alt"></i> 试试问我：
+                    </div>
+                    
+                    <div class="example-questions">
+                        <div class="question-chip" onclick="setQuestion(this)">旅游的本质与定义</div>
+                        <div class="question-chip" onclick="setQuestion(this)">可以给我旅游大数据分析课程的python之歌视频吗</div>
+                        <div class="question-chip" onclick="setQuestion(this)">5月1日到5月30日之间老师们能申报的科研项目有哪些呀？我想联系老师学习一下</div>
+                        <div class="question-chip" onclick="setQuestion(this)">请告诉我学校图书馆的开放时间</div>
+                        <div class="question-chip" onclick="setQuestion(this)">好想吃纸包肉啊，学校有卖的吗？在哪个食堂呀？</div>
+                        <div class="question-chip" onclick="setQuestion(this)">又到夏天了，好热啊，现在已经晚上10:30了，学校的澡堂还开着的吗</div>
+                        <div class="question-chip" onclick="setQuestion(this)">我期末挂科了，现在好伤心，我该怎么办呀</div>
+                    </div>
+                </div>
+                
+                <!-- 示例对话 -->
+                <div class="message assistant">
+                    <div class="message-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        您好！我是AI学伴，有什么可以帮您的吗？
+                    </div>
+                </div>
+                
+                <div class="message user">
+                    <div class="message-content">
+                        请介绍一下线性代数中的特征值和特征向量
+                    </div>
+                    <div class="message-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                
+                <div class="message assistant">
+                    <div class="message-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        特征值和特征向量是线性代数中的重要概念。对于一个n×n的方阵A，如果存在一个非零向量v和一个标量λ，使得Av = λv成立，则称λ为A的特征值，v为对应于λ的特征向量...
+                    </div>
+                </div>
+            </div>
+            
+            <div class="loading" id="loading">
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+                <p>正在思考中，请稍候...</p>
+            </div>
+            
+            <div class="input-container">
+                <div class="input-group">
+                    <div class="input-field">
+                        <textarea 
+                            id="questionInput" 
+                            placeholder="请输入您的问题..."
+                            rows="1"
+                            onkeydown="handleKeyDown(event)"
+                        ></textarea>
+                    </div>
+                    <button class="send-btn" id="sendBtn" onclick="sendQuestion()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const questionInput = document.getElementById('questionInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatContainer = document.getElementById('chatContainer');
+        const loading = document.getElementById('loading');
+        
+        // 自动调整文本框高度
+        questionInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+        });
+        
+        // 回车发送消息
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendQuestion();
+            }
+        }
+        
+        // 设置示例问题
+        function setQuestion(element) {
+            questionInput.value = element.textContent;
+            questionInput.focus();
+            questionInput.style.height = 'auto';
+            questionInput.style.height = Math.min(questionInput.scrollHeight, 150) + 'px';
+        }
+        
+        // 添加消息到聊天界面
+        function addMessage(content, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'assistant'}`;
+            
+            const iconDiv = document.createElement('div');
+            iconDiv.className = 'message-icon';
+            iconDiv.innerHTML = isUser ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>';
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.innerHTML = content.replace(/\n/g, '<br>');
+            
+            if (isUser) {
+                messageDiv.appendChild(contentDiv);
+                messageDiv.appendChild(iconDiv);
+            } else {
+                messageDiv.appendChild(iconDiv);
+                messageDiv.appendChild(contentDiv);
+            }
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+        
+        // 发送问题
+        async function sendQuestion() {
+            const question = questionInput.value.trim();
+            if (!question) return;
+            
+            // 禁用输入和按钮
+            questionInput.disabled = true;
+            sendBtn.disabled = true;
+            
+            // 添加用户消息
+            addMessage(question, true);
+            
+            // 清空输入框
+            questionInput.value = '';
+            questionInput.style.height = 'auto';
+            
+            // 显示加载状态
+            loading.classList.add('show');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            try {
+                // 实际API调用
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ question: question })
+                });
+                
+                const data = await response.json();
+                if (response.ok && data.success) {
+                    addMessage(data.answer);
+                } else {
+                    const errorMsg = data.error || '请求失败，请稍后重试';
+                    addMessage(`<div class='error-message'><i class='fas fa-exclamation-triangle'></i> ${errorMsg}</div>`);
+                }
+            } catch (error) {
+                addMessage(`<div class='error-message'><i class='fas fa-exclamation-triangle'></i> 网络错误，请检查网络连接</div>`);
+            } finally {
+                // 恢复输入和按钮
+                questionInput.disabled = false;
+                sendBtn.disabled = false;
+                loading.classList.remove('show');
+                questionInput.focus();
+            }
+        }
+        
+        // 页面加载完成后聚焦到输入框
+        window.addEventListener('load', function() {
+            questionInput.focus();
+        });
+    </script>
+</body>
+</html>

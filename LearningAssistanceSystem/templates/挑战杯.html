@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>挑战杯 - 全国大学生系列科技学术竞赛</title>
+    <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary: #0a192f;
+            --secondary: #112240;
+            --accent: #64ffda;
+            --text: #ccd6f6;
+            --highlight: #8892b0;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary), #0a0f2b);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-attachment: fixed;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 科技感背景效果 */
+        .tech-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .grid-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(17, 34, 64, 0.2) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(17, 34, 64, 0.2) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.5;
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(100, 255, 218, 0.7);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+
+        /* 导航栏 */
+        header {
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent), #4dc9e6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(90deg, var(--accent), #4dc9e6);
+            color: var(--primary);
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(100, 255, 218, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(100, 255, 218, 0.6);
+        }
+
+        /* 主内容区 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 5% 4rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #ffffff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            max-width: 900px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            color: var(--highlight);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent), #4dc9e6);
+            color: var(--primary);
+            box-shadow: 0 0 20px rgba(100, 255, 218, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 25px rgba(100, 255, 218, 0.6);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(17, 34, 64, 0.6);
+            border-radius: 15px;
+            min-width: 180px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--highlight);
+        }
+
+        /* 内容部分 */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: var(--text);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* 卡片样式 */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: rgba(17, 34, 64, 0.6);
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--accent), transparent, #4dc9e6);
+            z-index: -1;
+            border-radius: 17px;
+            opacity: 0.3;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(100, 255, 218, 0.3);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            color: var(--text);
+        }
+
+        .card p {
+            color: var(--highlight);
+            margin-bottom: 1.5rem;
+        }
+
+        .card ul {
+            padding-left: 1.5rem;
+            color: var(--highlight);
+            margin-bottom: 1.5rem;
+        }
+
+        .card li {
+            margin-bottom: 0.7rem;
+        }
+
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 4rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: var(--accent);
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 2rem;
+            background: rgba(17, 34, 64, 0.6);
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-date {
+            position: absolute;
+            top: 20px;
+            right: -100px;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .timeline-item:nth-child(even) .timeline-date {
+            left: -100px;
+            right: auto;
+        }
+
+        .timeline-content h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* 页脚 */
+        footer {
+            background: rgba(10, 25, 47, 0.9);
+            padding: 4rem 5% 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: left;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            position: relative;
+            padding-bottom: 0.7rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-column p, .footer-column a {
+            color: var(--highlight);
+            margin-bottom: 1rem;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+            color: var(--highlight);
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: calc(100% - 80px);
+                left: 80px !important;
+            }
+            
+            .timeline-date {
+                right: auto;
+                left: -130px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            nav {
+                margin: 1.5rem 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .stats {
+                gap: 1.5rem;
+            }
+            
+            .stat-item {
+                min-width: 140px;
+                padding: 1rem;
+            }
+            
+            .stat-value {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 科技感背景 -->
+    <div class="tech-bg">
+        <div class="grid-lines"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <header>
+        <div class="logo">
+            <div class="logo-text">挑战杯</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">赛事介绍</a></li>
+                <li><a href="#categories">竞赛内容</a></li>
+                <li><a href="#timeline">赛事流程</a></li>
+                <li><a href="#benefits">参赛价值</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </nav>
+        <a href="https://www.tiaozhanbei.net/" class="cta-button">官方网站</a>
+    </header>
+
+    <!-- 主横幅 -->
+    <section class="hero">
+        <h1>挑战杯：中国大学生科技创新创业的奥林匹克</h1>
+        <p>"挑战杯"全国大学生系列科技学术竞赛是由共青团中央、中国科协、教育部和全国学联共同主办的全国性大学生课外学术实践竞赛，是中国高等教育领域最具影响力的学生科技创新赛事。</p>
+        <div class="hero-buttons">
+            <a href="#categories" class="btn btn-primary">了解竞赛内容</a>
+            <a href="https://www.tiaozhanbei.net/" class="btn btn-secondary">访问官方网站</a>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">30+</div>
+                <div class="stat-label">年历史</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">2000+</div>
+                <div class="stat-label">高校参与</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">300万+</div>
+                <div class="stat-label">学生参与</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">60万+</div>
+                <div class="stat-label">参赛作品</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 赛事介绍 -->
+    <section id="about">
+        <h2 class="section-title">赛事介绍</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3>赛事背景</h3>
+                <p>"挑战杯"竞赛自1989年首届举办以来，已发展成为全国规模最大、最具影响力的大学生科技创新赛事。竞赛每两年举办一届，分为"挑战杯"大学生创业计划竞赛和"挑战杯"大学生课外学术科技作品竞赛两个并列项目。</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>赛事宗旨</h3>
+                <p>引导和激励高校学生实事求是、刻苦钻研、勇于创新、多出成果、提高素质，培养学生创新精神和实践能力，并在此基础上促进高校学生课外学术科技活动的蓬勃开展，发现和培养一批在学术科技上有作为、有潜力的优秀人才。</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <h3>赛事影响</h3>
+                <p>挑战杯被誉为中国大学生科技创新的"奥林匹克"盛会，是展示中国高等教育育人成果的重要窗口。竞赛获奖项目被社会各界广泛关注，许多项目成功转化为实际产品或创业企业，成为推动社会进步的重要力量。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 竞赛内容 -->
+    <section id="categories" style="background: rgba(10, 20, 40, 0.6);">
+        <h2 class="section-title">竞赛内容</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3>大学生课外学术科技作品竞赛</h3>
+                <p>此竞赛主要面向自然科学类学术论文、哲学社会科学类社会调查报告和学术论文、科技发明制作三类作品。</p>
+                <ul>
+                    <li>自然科学类学术论文</li>
+                    <li>哲学社会科学类社会调查报告和学术论文</li>
+                    <li>科技发明制作（A/B类）</li>
+                    <li>作品注重创新性和实用性</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>大学生创业计划竞赛</h3>
+                <p>此竞赛面向大学生创业团队，要求提出具有市场前景的技术、产品或服务，并完成一份完整、具体、深入的创业计划。</p>
+                <ul>
+                    <li>科技创新和未来产业</li>
+                    <li>乡村振兴和脱贫攻坚</li>
+                    <li>城市治理和社会服务</li>
+                    <li>生态环保和可持续发展</li>
+                    <li>文化创意和区域合作</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>参赛对象与要求</h3>
+                <p>凡在举办竞赛终审决赛的当年7月1日以前正式注册的全日制非成人教育的各类高等院校在校专科生、本科生、硕士研究生和博士研究生都可申报作品参赛。</p>
+                <ul>
+                    <li>个人或团队形式参赛</li>
+                    <li>团队人数原则上不超过10人</li>
+                    <li>每件作品指导教师不超过3人</li>
+                    <li>作品须为近两年内完成</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 赛事流程 -->
+    <section id="timeline">
+        <h2 class="section-title">赛事流程</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">9月-12月</div>
+                <div class="timeline-content">
+                    <h3>校级选拔赛</h3>
+                    <p>各高校组织校内选拔，确定参加省级竞赛的作品。学校组织专家评审，选拔优秀作品参加省级比赛。</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">次年1月-3月</div>
+                <div class="timeline-content">
+                    <h3>省级竞赛</h3>
+                    <p>各省（区、市）组织省级竞赛，评选出优秀作品参加全国竞赛。省级竞赛通常采用集中评审和现场答辩相结合的方式。</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">4月-5月</div>
+                <div class="timeline-content">
+                    <h3>全国复赛</h3>
+                    <p>全国组委会组织专家对省级报送作品进行网络评审，确定进入全国决赛的作品名单。</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">6月-7月</div>
+                <div class="timeline-content">
+                    <h3>全国决赛</h3>
+                    <p>举行全国终审决赛，包括作品展示、现场问辩、公开答辩等环节，评选出各类奖项。同期举办创新成果交易会、学术论坛等活动。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>挑战杯竞赛</h3>
+                <p>"挑战杯"全国大学生系列科技学术竞赛是中国高等教育领域最具影响力的学生科技创新赛事，被誉为中国大学生科技创新的"奥林匹克"盛会。</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-qq"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>快速链接</h3>
+                <a href="#about">赛事介绍</a>
+                <a href="#categories">竞赛内容</a>
+                <a href="#timeline">赛事流程</a>
+                <a href="#benefits">参赛价值</a>
+                <a href="https://www.tiaozhanbei.net/" target="_blank">官方网站</a>
+            </div>
+            
+            <div class="footer-column">
+                          </div>
+        </div>
+        
+        <div class="copyright">
+        </div>
+    </footer>
+
+    <script>
+        // 创建粒子背景效果
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // 随机大小 (2px - 6px)
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // 随机位置
+                const left = Math.random() * 100;
+                const top = Math.random() * 100 + 100;
+                particle.style.left = `${left}%`;
+                particle.style.top = `${top}%`;
+                
+                // 随机动画延迟和持续时间
+                const delay = Math.random() * 10;
+                const duration = 10 + Math.random() * 20;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // 滚动动画效果
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.card, .stat-item, .timeline-item').forEach(el => {
+                observer.observe(el);
+            });
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            initScrollAnimations();
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
